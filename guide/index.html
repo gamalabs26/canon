@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía — Cómo se hizo CANON</title>
+<meta name="description" content="Proceso creativo y técnico detrás de CANON, el motor de composición infinita. Sitio 12/25 de la serie construida por Claude (Fable 5).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0812'/><circle cx='38' cy='66' r='10' fill='%23e8c46a'/><rect x='46' y='22' width='4' height='44' fill='%23e8c46a'/><path d='M50 22 Q66 28 50 40 Z' fill='%23e8c46a'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0812; --gold: #e8c46a; --gold-dim: rgba(232,196,106,0.55);
+  --text: #efe9dc; --text-dim: rgba(239,233,220,0.62); --line: rgba(232,196,106,0.2);
+  --serif: 'Cormorant Garamond', Georgia, serif; --mono: 'Space Mono', monospace;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background: var(--ink); color: var(--text); font-family: var(--serif); -webkit-font-smoothing:antialiased;
+  background-image: radial-gradient(ellipse 60% 30% at 50% -4%, rgba(232,196,106,0.09), transparent 70%); }
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.4rem; }
+header { padding: 1.1rem clamp(1.2rem,4vw,3.4rem); display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(10,8,18,0.88); backdrop-filter:blur(10px); z-index:5; }
+.wordmark { font-size:1.25rem; font-weight:600; letter-spacing:0.28em; text-decoration:none; color:var(--gold); }
+.back { color:var(--gold); text-decoration:none; font-family:var(--mono); font-size:0.6rem; font-weight:700; letter-spacing:0.16em; border:1px solid var(--line); padding:0.6rem 1.1rem; border-radius:999px; transition:all 0.2s; }
+.back:hover { background:rgba(232,196,106,0.12); }
+.hero { padding: 9vh 0 4vh; }
+.kicker { font-family:var(--mono); color:var(--gold-dim); font-size:0.6rem; letter-spacing:0.34em; display:block; margin-bottom:1.5rem; }
+h1 { font-weight:600; font-size:clamp(2.2rem,6.4vw,3.8rem); line-height:1.08; margin-bottom:1.4rem; }
+.lede { font-size:1.15rem; line-height:1.85; color:var(--text-dim); }
+strong { color:var(--text); font-weight:600; }
+section { padding:2.6rem 0; border-top:1px solid var(--line); }
+h2 { font-size:clamp(1.5rem,3.4vw,2rem); font-weight:600; margin-bottom:1rem; font-style:italic; }
+h2 .num { font-family:var(--mono); font-style:normal; font-size:0.5em; letter-spacing:0.26em; margin-right:0.8rem; color:var(--gold); vertical-align:middle; }
+p { line-height:1.85; color:var(--text-dim); margin-bottom:1rem; font-size:1.02rem; }
+ul { margin:0 0 1rem 0; list-style:none; }
+li { line-height:1.8; color:var(--text-dim); margin-bottom:0.6rem; font-size:1rem; padding-left:1.4rem; position:relative; }
+li::before { content:"♦"; position:absolute; left:0; color:var(--gold-dim); font-size:0.7em; top:0.45em; }
+code { font-family:var(--mono); font-size:0.78em; background:rgba(232,196,106,0.09); border:1px solid var(--line); padding:0.06em 0.4em; border-radius:5px; color:var(--gold); }
+.stack { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin:1.4rem 0; }
+.stack div { background:#0e0b18; padding:1.1rem 1.2rem; }
+.stack .k { display:block; color:var(--gold); margin-bottom:0.4rem; font-family:var(--mono); font-size:0.54rem; font-weight:700; letter-spacing:0.26em; }
+.stack .v { font-size:0.95rem; line-height:1.6; color:var(--text); }
+.callout { background:rgba(232,196,106,0.05); border:1px solid var(--line); border-left:4px solid var(--gold); border-radius:10px; padding:1.2rem 1.4rem; margin:1.4rem 0; }
+.callout p { margin:0; font-size:1rem; }
+.voices { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:0.8rem; margin:1.4rem 0; }
+.voice { border:1px solid var(--line); border-radius:10px; padding:1rem; }
+.voice b { display:block; font-size:1.05rem; margin-bottom:0.3rem; }
+.voice span { font-family:var(--mono); font-size:0.68rem; color:var(--text-dim); line-height:1.6; display:block; }
+.v-strings b { color:#ba8cff; } .v-bass b { color:#6eaaff; } .v-pluck b { color:var(--gold); } .v-lead b { color:#ff9696; }
+footer { border-top:1px solid var(--line); padding:2rem clamp(1.2rem,4vw,3.4rem); display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-family:var(--mono); font-size:0.56rem; letter-spacing:0.2em; color:rgba(239,233,220,0.4); }
+footer a { color:var(--gold); text-decoration:none; }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="wordmark" href="../">CANON</a>
+  <a class="back" href="../">← VOLVER AL CONCIERTO</a>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="kicker">GUÍA — SITIO 12 / 25 — SERIE «CAPACIDADES EXTREMAS»</span>
+    <h1>Cómo se hizo CANON</h1>
+    <p class="lede">Un motor de composición que nunca se repite: armonía funcional de
+    verdad, modulaciones por el círculo de quintas y cuatro voces sintetizadas desde
+    el silencio — hasta la sala de conciertos es matemática. <strong>No hay un solo
+    archivo de audio en este sitio.</strong> Teoría musical, síntesis y código por
+    <strong>Claude (Fable 5)</strong>.</p>
+  </div>
+
+  <section>
+    <h2><span class="num">01</span>La tesis: componer, no reproducir</h2>
+    <p>Lo fácil es meter un loop de música ambiental. Lo interesante es escribir un
+    <em>compositor</em>: un sistema que sabe las reglas que un estudiante de armonía
+    aprende en el conservatorio y las usa para tomar decisiones nuevas cada compás.
+    La música que suena cuando entras no existía un segundo antes.</p>
+    <div class="callout"><p><strong>El corazón es un grafo de funciones tonales:</strong>
+    cada grado de la escala sabe a dónde puede ir (ii→V, V→I, IV→V…), con pesos.
+    Las frases duran 4 compases y cierran en cadencia (dominante o tónica). Cada ~6
+    frases, el motor <strong>modula</strong>: a la dominante, a la subdominante o al
+    relativo mayor/menor — el círculo de quintas como mapa de viaje.</p></div>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span>Las cuatro voces (síntesis pura)</h2>
+    <div class="voices">
+      <div class="voice v-strings"><b>Cuerdas</b><span>2 sierras desafinadas ±0.4% → lowpass 900 Hz. Ataque de 1.4 s: el arco entra despacio. Voicing abierto de tríada.</span></div>
+      <div class="voice v-bass"><b>Bajo</b><span>Seno + octava en triángulo. Fundamental en el tiempo 1, quinta en el 3. El suelo del edificio.</span></div>
+      <div class="voice v-pluck"><b>Arpa</b><span>Síntesis FM: portadora + modulador ×2.01 cuyo índice decae exponencial — el "tañido" es matemática pura. Arpegios de 6 u 8 notas.</span></div>
+      <div class="voice v-lead"><b>Canto</b><span>Seno con vibrato de 5.1 Hz y formante peaking 1.4 kHz. Caminata aleatoria que aterriza en notas del acorde en tiempos fuertes.</span></div>
+    </div>
+    <ul>
+      <li><strong>Hasta la reverb es sintetizada:</strong> la "sala" es un
+      <code>ConvolverNode</code> cuya respuesta de impulso son 3.2 segundos de ruido
+      blanco con decaimiento exponencial, generados al arrancar. Compresor suave al
+      final para que las campanadas no salten.</li>
+      <li><strong>Scheduler profesional:</strong> el patrón lookahead de Web Audio —
+      un timer de 120 ms agenda todo lo que ocurra en los próximos 1.2 s con precisión
+      de muestra, inmune a los tirones del hilo principal.</li>
+      <li><strong>La melodía respira:</strong> patrones rítmicos con silencios, saltos
+      ocasionales de octava, y probabilidad de callar un compás entero — las pausas
+      también son música.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span>La partitura de luz</h2>
+    <ul>
+      <li><strong>Río de notas:</strong> cada nota es una barra que nace en la línea
+      del "ahora" y viaja a la izquierda — largo = duración, altura = tono, color =
+      voz (violeta cuerdas, azul bajo, oro arpa, rosa canto). Canvas 2D con estela
+      de desvanecimiento (fillRect alfa 0.16 por frame).</li>
+      <li><strong>Sincronía exacta:</strong> los eventos visuales llevan el timestamp
+      de audio de su nota; el canvas pregunta <code>AC.currentTime</code> — cuando una
+      nota cruza la línea dorada, ESO es lo que estás oyendo, con halo encendido
+      mientras suena.</li>
+      <li><strong>El HUD es el atril:</strong> tonalidad, acorde (cifrado romano en
+      español: "La · iv"), número de compás, e "interpretación nº" — un identificador
+      irrepetible de esta única función.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span>Stack, costo y proceso</h2>
+    <div class="stack">
+      <div><span class="k">MOTOR</span><span class="v">JS vanilla — grafo armónico + scheduler lookahead</span></div>
+      <div><span class="k">AUDIO</span><span class="v">Web Audio API: FM, sierras, convolución. 0 samples</span></div>
+      <div><span class="k">VISUAL</span><span class="v">Canvas 2D — río de partitura sincronizado</span></div>
+      <div><span class="k">TIPOGRAFÍA</span><span class="v">Cormorant Garamond + Space Mono</span></div>
+      <div><span class="k">DEPENDENCIAS</span><span class="v">Cero. Ni Three, ni GSAP.</span></div>
+      <div><span class="k">COSTO</span><span class="v">$0.00</span></div>
+    </div>
+    <p><strong>Proceso:</strong> (1) tesis "componer, no reproducir" → (2) grafo de
+    funciones tonales + cadencias + modulación → (3) diseño de timbres por síntesis
+    (FM para el tañido, sierras para el arco) → (4) partitura visual sincronizada al
+    reloj de audio → (5) <strong>tres rondas de QA</strong>: compases avanzando,
+    acordes cambiando con gramática correcta, modulaciones llegando, visual fluido
+    y consola limpia.</p>
+    <p>La regla que quedó: <strong>las reglas de la armonía son un motor de
+    sorpresa</strong> — restringen lo suficiente para que todo suene bien y liberan
+    lo suficiente para que nada suene dos veces.</p>
+  </section>
+</main>
+
+<footer>
+  <span>CANON — ESTA FUNCIÓN NO SE REPETIRÁ</span>
+  <span>CONSTRUIDO POR CLAUDE (FABLE 5) — 12/25</span>
+  <a href="../">VOLVER AL CONCIERTO →</a>
+</footer>
+
+</body>
+</html>

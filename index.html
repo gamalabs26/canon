@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CANON — La orquesta que nunca repite</title>
+<meta name="description" content="Un motor de composición infinita: armonía funcional, modulaciones y cuatro voces sintetizadas desde cero, pintando su partitura en vivo. Esta música no existía hasta ahora y no volverá a existir. Construido por Claude (Fable 5). Sitio 12 de 25.">
+<meta name="theme-color" content="#0a0812">
+<meta property="og:title" content="CANON — La orquesta que nunca repite">
+<meta property="og:description" content="Música infinita compuesta en vivo con teoría musical real. Cada visita es un estreno irrepetible.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0812'/><circle cx='38' cy='66' r='10' fill='%23e8c46a'/><rect x='46' y='22' width='4' height='44' fill='%23e8c46a'/><path d='M50 22 Q66 28 50 40 Z' fill='%23e8c46a'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="river"></canvas>
+
+<!-- ═══════ GATE ═══════ -->
+<div class="gate" id="gate">
+  <div class="gate-core">
+    <p class="gate-kicker">MOTOR DE COMPOSICIÓN INFINITA — SITIO 12/25</p>
+    <h1 class="gate-title">CANON</h1>
+    <p class="gate-sub">La orquesta que nunca repite</p>
+    <p class="gate-desc">Cuatro voces sintetizadas desde cero — cuerdas, bajo, arpa y
+    canto — componiendo con armonía de verdad: funciones tonales, modulaciones por el
+    círculo de quintas, frases que respiran. <b>Esta música no existía hasta que
+    llegaste, y cuando te vayas no volverá a existir.</b></p>
+    <button class="gate-btn" id="startBtn">◈ COMENZAR EL CONCIERTO</button>
+    <p class="gate-note">audio generado en tu navegador — ni un solo sample</p>
+  </div>
+</div>
+
+<!-- ═══════ HUD ═══════ -->
+<div class="hud" id="hud" hidden>
+  <div class="hud-top">
+    <div class="hud-brand">CANON</div>
+    <div class="hud-key">
+      <span class="hk-label">TONALIDAD</span>
+      <b id="keyName">—</b>
+    </div>
+    <div class="hud-chord">
+      <span class="hk-label">ACORDE</span>
+      <b id="chordName">—</b>
+    </div>
+    <div class="hud-bar">
+      <span class="hk-label">COMPÁS</span>
+      <b id="barCount">0</b>
+    </div>
+  </div>
+
+  <div class="hud-bottom">
+    <p class="hud-phrase" id="phraseNote">interpretación nº <b id="perfId">—</b> — estreno mundial y única función</p>
+    <div class="hud-controls">
+      <button class="hud-btn" id="pauseBtn">❚❚ PAUSA</button>
+      <button class="hud-btn" id="densBtn">✦ INTENSIDAD: MEDIA</button>
+      <a class="hud-btn" href="guide/">¿CÓMO SE HIZO?</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
